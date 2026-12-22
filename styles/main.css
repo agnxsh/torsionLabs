@@ -252,31 +252,6 @@ main, header, footer {
   background: rgba(0, 240, 255, 0.08);
 }
 
-.audio-bars {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 11px;
-}
-
-.audio-bars i {
-  display: block;
-  width: 2px;
-  height: 4px;
-  background: currentColor;
-  border-radius: 1px;
-}
-
-.hud-btn.audio-on { color: var(--emerald); border-color: rgba(16, 185, 129, 0.4); }
-.hud-btn.audio-on .audio-bars i:nth-child(1) { animation: eq 0.6s infinite alternate; }
-.hud-btn.audio-on .audio-bars i:nth-child(2) { animation: eq 0.45s 0.15s infinite alternate; }
-.hud-btn.audio-on .audio-bars i:nth-child(3) { animation: eq 0.7s 0.3s infinite alternate; }
-
-@keyframes eq {
-  from { height: 3px; }
-  to { height: 11px; }
-}
-
 /* Hero Section */
 .hero-section {
   min-height: 100vh;

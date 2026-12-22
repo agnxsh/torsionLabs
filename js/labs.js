@@ -146,7 +146,6 @@
     drawGraph();
 
     function dispatchSwarm() {
-      window.TorsionAudio?.blip(720);
       if (graphStatusEl) graphStatusEl.textContent = `EXECUTING // ${activeTask.toUpperCase()}`;
       if (throughputEl) throughputEl.textContent = `${(180 + Math.random() * 140).toFixed(1)} tok/s`;
 
@@ -265,7 +264,6 @@
       if (!m) return;
       mediaColor = m.color;
       burstAmp = 0.9;
-      window.TorsionAudio?.blip(520);
       if (mediaModeLabel) mediaModeLabel.textContent = m.label;
       if (mediaLatencyLabel) mediaLatencyLabel.textContent = m.latency;
       if (mediaCopyEl) {
@@ -280,7 +278,6 @@
 
   mediaPulseBtn?.addEventListener('click', () => {
     burstAmp = 1.6;
-    window.TorsionAudio?.blip(860);
     if (mediaBurstStatus) {
       mediaBurstStatus.textContent = `Synthesized batch #${Math.floor(1000 + Math.random() * 9000)} in 142ms`;
     }
@@ -304,7 +301,6 @@
     pqaiToggleBtn.textContent = pqaiEnabled ? 'PQAI SHIELD: ON' : 'PQAI SHIELD: OFF';
     pqaiToggleBtn.classList.toggle('active', pqaiEnabled);
     pqaiToggleBtn.classList.toggle('off', !pqaiEnabled);
-    window.TorsionAudio?.blip(pqaiEnabled ? 680 : 340);
   });
 
   function randomHex(len) {

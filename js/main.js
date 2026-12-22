@@ -95,7 +95,6 @@
       fieldPills.forEach((p) => p.classList.remove('active'));
       pill.classList.add('active');
       window.TorsionField?.setMode(pill.dataset.color, Number(pill.dataset.twist));
-      window.TorsionAudio?.blip(600);
       if (pill.dataset.target) {
         document.querySelector(pill.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
       }
@@ -185,16 +184,7 @@
     if (tickerEl) tickerEl.textContent = TICKER_MESSAGES[tickerIdx];
   }, 3600);
 
-  // 5. Audio Toggle
-  const audioBtn = document.getElementById('audio-toggle');
-  const audioLabel = document.getElementById('audio-label');
-  audioBtn?.addEventListener('click', () => {
-    const on = window.TorsionAudio?.toggle();
-    audioBtn.classList.toggle('audio-on', Boolean(on));
-    if (audioLabel) audioLabel.textContent = on ? 'Sound: On' : 'Sound: Off';
-  });
-
-  // 6. Interactive Torsion Terminal
+  // 5. Interactive Torsion Terminal
   const termForm = document.getElementById('terminal-form');
   const termInput = document.getElementById('terminal-input');
   const termOut = document.getElementById('terminal-output');
@@ -246,7 +236,6 @@
     if (!raw) return;
     printTerm(`<span class="term-prompt">torsion@labs:~$</span> ${raw}`);
     termInput.value = '';
-    window.TorsionAudio?.blip(660);
 
     const lower = raw.toLowerCase();
     if (lower.startsWith('incubate ')) {
@@ -359,6 +348,5 @@
       • <strong>Phase 03 (Distribution):</strong> Conversational & video AI assets + social growth engine.<br/>
       • <strong>Brief Hash:</strong> <code>0x${Math.random().toString(16).slice(2, 14)}</code> — Ready for Torsion Labs intake.
     `;
-    window.TorsionAudio?.blip(780);
   });
 })();
