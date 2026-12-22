@@ -11,17 +11,17 @@
     twist: 1.2,
     targetTwist: 1.2,
     scroll: 0,
-    colorA: [0.0, 0.36, 1.0],   // Electric Cobalt Blue (Logo Halo)
-    colorB: [0.02, 0.65, 1.0],  // Luminous Azure
-    targetColorA: [0.0, 0.36, 1.0],
-    targetColorB: [0.02, 0.65, 1.0]
+    colorA: [0.0, 0.22, 0.72],   // Deep Cobalt Blue
+    colorB: [0.04, 0.38, 0.88],  // Subtle Royal Blue
+    targetColorA: [0.0, 0.22, 0.72],
+    targetColorB: [0.04, 0.38, 0.88]
   };
 
   const PALETTES = {
-    cyan:    { a: [0.0, 0.36, 1.0],  b: [0.02, 0.68, 1.0] },
-    violet:  { a: [0.24, 0.22, 1.0], b: [0.54, 0.36, 0.96] },
-    amber:   { a: [0.0, 0.42, 0.98], b: [0.96, 0.62, 0.04] },
-    emerald: { a: [0.0, 0.48, 1.0],  b: [0.06, 0.72, 0.50] }
+    cyan:    { a: [0.0, 0.22, 0.72],  b: [0.04, 0.38, 0.88] },
+    violet:  { a: [0.18, 0.16, 0.68], b: [0.38, 0.24, 0.76] },
+    amber:   { a: [0.0, 0.24, 0.68], b: [0.68, 0.42, 0.08] },
+    emerald: { a: [0.0, 0.26, 0.68], b: [0.06, 0.52, 0.38] }
   };
 
   window.TorsionField = {
@@ -119,15 +119,15 @@
       float filament = pow(1.0 - smoothstep(0.0, 0.22, ring), 2.5);
 
       float haloDist = abs(r - 0.38);
-      float halo = exp(-haloDist * 5.2) * 0.95;
-      float innerVoid = smoothstep(0.08, 0.34, r);
+      float halo = exp(-haloDist * 5.8) * 0.42;
+      float innerVoid = smoothstep(0.10, 0.36, r);
 
-      vec3 base = vec3(0.0, 0.006, 0.02);
+      vec3 base = vec3(0.004, 0.007, 0.016);
       vec3 glow = mix(u_colA, u_colB, n2);
-      vec3 col = base + glow * (halo * 0.85 + (n1 * 0.22 + filament * 0.36) * innerVoid);
+      vec3 col = base + glow * (halo * 0.55 + (n1 * 0.10 + filament * 0.16) * innerVoid);
 
-      // Mouse energy core
-      float mGlow = exp(-dist * 4.2) * 0.24;
+      // Subtle mouse energy core
+      float mGlow = exp(-dist * 4.6) * 0.09;
       col += u_colB * mGlow;
 
       outColor = vec4(col, 1.0);
