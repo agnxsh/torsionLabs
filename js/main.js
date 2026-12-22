@@ -184,7 +184,42 @@
     if (tickerEl) tickerEl.textContent = TICKER_MESSAGES[tickerIdx];
   }, 3600);
 
-  // 5. Interactive Torsion Terminal
+  // 5. Light / Dark / System Theme Switcher
+  const themeBtns = document.querySelectorAll('.theme-btn');
+  const systemDarkMq = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function resolveTheme(choice) {
+    if (choice === 'light' || choice === 'dark') return choice;
+    return systemDarkMq.matches ? 'dark' : 'light';
+  }
+
+  function applyThemeChoice(choice) {
+    const resolved = resolveTheme(choice);
+    document.documentElement.setAttribute('data-theme', resolved);
+    window.TorsionField?.setTheme(resolved);
+    themeBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.themeChoice === choice);
+    });
+    try { localStorage.setItem('torsion-theme', choice); } catch (_) {}
+  }
+
+  const savedThemeChoice = (() => {
+    try { return localStorage.getItem('torsion-theme') || 'system'; } catch (_) { return 'system'; }
+  })();
+  applyThemeChoice(savedThemeChoice);
+
+  themeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => applyThemeChoice(btn.dataset.themeChoice));
+  });
+
+  systemDarkMq.addEventListener('change', () => {
+    const current = (() => {
+      try { return localStorage.getItem('torsion-theme') || 'system'; } catch (_) { return 'system'; }
+    })();
+    if (current === 'system') applyThemeChoice('system');
+  });
+
+  // 6. Interactive Torsion Terminal
   const termForm = document.getElementById('terminal-form');
   const termInput = document.getElementById('terminal-input');
   const termOut = document.getElementById('terminal-output');

@@ -16,6 +16,63 @@
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
+html[data-theme="light"] {
+  --bg: #f4f7fc;
+  --bg-elevated: rgba(255, 255, 255, 0.78);
+  --bg-solid: #ffffff;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-bright: rgba(0, 80, 224, 0.35);
+  --text: #0b1120;
+  --text-muted: #475569;
+  --cyan: #0050e0;
+  --cobalt: #0040c1;
+  --violet: #6d28d9;
+  --amber: #b45309;
+  --emerald: #047857;
+}
+
+html[data-theme="light"] .vignette-overlay {
+  background: radial-gradient(circle at 50% 45%, transparent 40%, rgba(226, 234, 248, 0.65) 100%);
+}
+
+html[data-theme="light"] .hud-header {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+html[data-theme="light"] .glass-panel {
+  box-shadow: 0 16px 44px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme="light"] .gradient-text {
+  background: linear-gradient(120deg, #0b1120 0%, #0050e0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+html[data-theme="light"] .graph-stage,
+html[data-theme="light"] .swarm-console,
+html[data-theme="light"] .media-visual,
+html[data-theme="light"] .core-ticker,
+html[data-theme="light"] .terminal-input-row {
+  background: rgba(241, 245, 253, 0.88);
+}
+
+html[data-theme="light"] .log-entry,
+html[data-theme="light"] .pillar-list {
+  color: #1e293b;
+}
+
+html[data-theme="light"] .field-group input,
+html[data-theme="light"] .field-group select,
+html[data-theme="light"] .field-group textarea {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text);
+}
+
+html[data-theme="light"] .modal-backdrop {
+  background: rgba(226, 234, 248, 0.72);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -224,6 +281,35 @@ main, header, footer {
   display: flex;
   align-items: center;
   gap: 0.55rem;
+}
+
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.theme-btn {
+  padding: 0.34rem 0.55rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.theme-btn:hover { color: var(--text); }
+
+.theme-btn.active {
+  background: rgba(43, 127, 255, 0.16);
+  color: var(--cyan);
 }
 
 .hud-btn {

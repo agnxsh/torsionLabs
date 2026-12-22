@@ -11,6 +11,8 @@
     twist: 1.2,
     targetTwist: 1.2,
     scroll: 0,
+    isLight: 0,
+    targetIsLight: 0,
     colorA: [0.0, 0.22, 0.72],   // Deep Cobalt Blue
     colorB: [0.04, 0.38, 0.88],  // Subtle Royal Blue
     targetColorA: [0.0, 0.22, 0.72],
@@ -30,6 +32,9 @@
       state.targetColorA = pal.a;
       state.targetColorB = pal.b;
       state.targetTwist = twistVal || 1.4;
+    },
+    setTheme(mode) {
+      state.targetIsLight = mode === 'light' ? 1.0 : 0.0;
     }
   };
 
@@ -68,6 +73,7 @@
     uniform vec2 u_mouse;
     uniform float u_twist;
     uniform float u_scroll;
+    uniform float u_light;
     uniform vec3 u_colA;
     uniform vec3 u_colB;
 
@@ -122,13 +128,18 @@
       float halo = exp(-haloDist * 5.8) * 0.42;
       float innerVoid = smoothstep(0.10, 0.36, r);
 
-      vec3 base = vec3(0.004, 0.007, 0.016);
+      vec3 darkBase = vec3(0.004, 0.007, 0.016);
+      vec3 lightBase = vec3(0.945, 0.965, 0.992);
       vec3 glow = mix(u_colA, u_colB, n2);
-      vec3 col = base + glow * (halo * 0.55 + (n1 * 0.10 + filament * 0.16) * innerVoid);
+      float energy = halo * 0.55 + (n1 * 0.10 + filament * 0.16) * innerVoid;
+
+      vec3 darkCol = darkBase + glow * energy;
+      vec3 lightCol = lightBase - (vec3(0.45, 0.30, 0.05) * energy * 0.55);
+      vec3 col = mix(darkCol, lightCol, u_light);
 
       // Subtle mouse energy core
       float mGlow = exp(-dist * 4.6) * 0.09;
-      col += u_colB * mGlow;
+      col += mix(u_colB * mGlow, -vec3(0.06, 0.04, 0.0) * mGlow, u_light);
 
       outColor = vec4(col, 1.0);
     }
@@ -161,6 +172,7 @@
     mouse: gl.getUniformLocation(prog, 'u_mouse'),
     twist: gl.getUniformLocation(prog, 'u_twist'),
     scroll: gl.getUniformLocation(prog, 'u_scroll'),
+    light: gl.getUniformLocation(prog, 'u_light'),
     colA: gl.getUniformLocation(prog, 'u_colA'),
     colB: gl.getUniformLocation(prog, 'u_colB')
   };
@@ -182,6 +194,7 @@
     state.mouseX = lerp(state.mouseX, state.targetMouseX, 0.06);
     state.mouseY = lerp(state.mouseY, state.targetMouseY, 0.06);
     state.twist = lerp(state.twist, state.targetTwist, 0.05);
+    state.isLight = lerp(state.isLight, state.targetIsLight, 0.08);
     for (let i = 0; i < 3; i++) {
       state.colorA[i] = lerp(state.colorA[i], state.targetColorA[i], 0.05);
       state.colorB[i] = lerp(state.colorB[i], state.targetColorB[i], 0.05);
@@ -192,6 +205,7 @@
     gl.uniform2f(locs.mouse, state.mouseX, state.mouseY);
     gl.uniform1f(locs.twist, state.twist);
     gl.uniform1f(locs.scroll, state.scroll);
+    gl.uniform1f(locs.light, state.isLight);
     gl.uniform3fv(locs.colA, state.colorA);
     gl.uniform3fv(locs.colB, state.colorB);
 
