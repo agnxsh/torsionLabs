@@ -11,17 +11,17 @@
     twist: 1.2,
     targetTwist: 1.2,
     scroll: 0,
-    colorA: [0.0, 0.94, 1.0],   // Cyan
-    colorB: [0.54, 0.36, 0.96], // Violet
-    targetColorA: [0.0, 0.94, 1.0],
-    targetColorB: [0.54, 0.36, 0.96]
+    colorA: [0.0, 0.36, 1.0],   // Electric Cobalt Blue (Logo Halo)
+    colorB: [0.02, 0.65, 1.0],  // Luminous Azure
+    targetColorA: [0.0, 0.36, 1.0],
+    targetColorB: [0.02, 0.65, 1.0]
   };
 
   const PALETTES = {
-    cyan:    { a: [0.0, 0.94, 1.0],  b: [0.22, 0.74, 0.97] },
-    violet:  { a: [0.54, 0.36, 0.96], b: [0.92, 0.28, 0.60] },
-    amber:   { a: [0.96, 0.62, 0.04], b: [0.06, 0.72, 0.50] },
-    emerald: { a: [0.06, 0.72, 0.50], b: [0.0, 0.94, 1.0] }
+    cyan:    { a: [0.0, 0.36, 1.0],  b: [0.02, 0.68, 1.0] },
+    violet:  { a: [0.24, 0.22, 1.0], b: [0.54, 0.36, 0.96] },
+    amber:   { a: [0.0, 0.42, 0.98], b: [0.96, 0.62, 0.04] },
+    emerald: { a: [0.0, 0.48, 1.0],  b: [0.06, 0.72, 0.50] }
   };
 
   window.TorsionField = {
@@ -114,17 +114,21 @@
       float n1 = fbm(warped * 2.4 + vec2(u_time * 0.08, -u_time * 0.06));
       float n2 = fbm(warped * 4.2 - vec2(n1 * 1.5, u_time * 0.12));
 
-      // Filaments / torsion rings
+      // Eclipse Halo Ring + Torsion Filaments (inspired by Torsion Labs logo)
       float ring = abs(sin((r * 9.0 - n1 * 4.0 - u_time * 0.5) * 1.5));
       float filament = pow(1.0 - smoothstep(0.0, 0.22, ring), 2.5);
 
-      vec3 base = vec3(0.015, 0.02, 0.04);
+      float haloDist = abs(r - 0.38);
+      float halo = exp(-haloDist * 5.2) * 0.95;
+      float innerVoid = smoothstep(0.08, 0.34, r);
+
+      vec3 base = vec3(0.0, 0.006, 0.02);
       vec3 glow = mix(u_colA, u_colB, n2);
-      vec3 col = base + glow * (n1 * 0.26 + filament * 0.48);
+      vec3 col = base + glow * (halo * 0.85 + (n1 * 0.22 + filament * 0.36) * innerVoid);
 
       // Mouse energy core
-      float mGlow = exp(-dist * 4.2) * 0.22;
-      col += u_colA * mGlow;
+      float mGlow = exp(-dist * 4.2) * 0.24;
+      col += u_colB * mGlow;
 
       outColor = vec4(col, 1.0);
     }
