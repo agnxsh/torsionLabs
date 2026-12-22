@@ -13,7 +13,6 @@
   --emerald: #10b981;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
-  --font-glassure: 'Glassure', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -159,36 +158,12 @@ main, header, footer {
 }
 
 .brand-name {
-  font-family: var(--font-glassure);
-  font-weight: 400;
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
   letter-spacing: 0.04em;
   line-height: 1;
   white-space: nowrap;
-}
-
-.hero-wordmark-lockup {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 1rem;
-  margin-top: 1.25rem;
-}
-
-.torsion-display-wordmark {
-  font-family: var(--font-glassure);
-  font-weight: 400;
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  line-height: 0.92;
-  letter-spacing: 0.01em;
-  color: #ffffff;
-  text-transform: uppercase;
-}
-
-.since-stamp {
-  font-size: 0.65rem;
-  line-height: 1.15;
-  letter-spacing: 0.14em;
-  color: #93a8cf;
 }
 
 .hud-telemetry {
