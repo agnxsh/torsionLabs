@@ -115,6 +115,41 @@
     if (sec) sectionObserver.observe(sec);
   });
 
+  // 4b. Rapid Multilingual "Entropy" Swivel (Global + Indian Languages)
+  const entropyWordEl = document.getElementById('entropy-word');
+  if (entropyWordEl) {
+    const ENTROPY_WORDS = [
+      'entropy',      // English
+      'एन्ट्रॉपी',     // Hindi
+      'এন্ট্রপি',      // Bengali
+      'என்ட்ரோபி',    // Tamil
+      'ఎంట్రోపీ',      // Telugu
+      'ಎಂಟ್ರೋಪಿ',     // Kannada
+      'എൻട്രോപ്പി',    // Malayalam
+      'エントロピー',   // Japanese
+      '엔트로피',      // Korean
+      'الإنتروبيا',    // Arabic
+      'энтропию',     // Russian
+      'entropie',     // French / German
+      'εντροπία'      // Greek
+    ];
+    let entIdx = 0;
+    setInterval(() => {
+      entropyWordEl.classList.add('swivel-out');
+      setTimeout(() => {
+        entIdx = (entIdx + 1) % ENTROPY_WORDS.length;
+        entropyWordEl.textContent = ENTROPY_WORDS[entIdx];
+        entropyWordEl.classList.remove('swivel-out');
+        entropyWordEl.classList.add('swivel-in');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            entropyWordEl.classList.remove('swivel-in');
+          });
+        });
+      }, 150);
+    }, 680);
+  }
+
   const tickerEl = document.getElementById('core-ticker');
   const TICKER_MESSAGES = [
     '> [agent-swarm] routing 12 multimodal pipelines across 4 clusters...',

@@ -350,6 +350,27 @@ main, header, footer {
   color: transparent;
 }
 
+.entropy-swivel-wrap {
+  display: inline-block;
+  perspective: 600px;
+}
+
+.entropy-word {
+  display: inline-block;
+  transform-origin: center center;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+}
+
+.entropy-word.swivel-out {
+  transform: rotateX(75deg) translateY(-4px);
+  opacity: 0;
+}
+
+.entropy-word.swivel-in {
+  transform: rotateX(-75deg) translateY(4px);
+  opacity: 0;
+}
+
 .hero-desc {
   font-size: 1.08rem;
   line-height: 1.65;
