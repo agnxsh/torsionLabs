@@ -146,8 +146,8 @@
             entropyWordEl.classList.remove('swivel-in');
           });
         });
-      }, 150);
-    }, 680);
+      }, 75);
+    }, 340);
   }
 
   const tickerEl = document.getElementById('core-ticker');

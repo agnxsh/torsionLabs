@@ -351,14 +351,20 @@ main, header, footer {
 }
 
 .entropy-swivel-wrap {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 1.25em;
   perspective: 600px;
 }
 
 .entropy-word {
   display: inline-block;
+  font-size: clamp(2rem, 4.8vw, 4.3rem);
+  line-height: 1.15;
+  white-space: nowrap;
   transform-origin: center center;
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+  transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.08s ease;
 }
 
 .entropy-word.swivel-out {
