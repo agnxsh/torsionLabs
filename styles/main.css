@@ -356,6 +356,7 @@ main, header, footer {
   width: 100%;
   min-height: 1.25em;
   perspective: 600px;
+  cursor: pointer;
 }
 
 .entropy-word {

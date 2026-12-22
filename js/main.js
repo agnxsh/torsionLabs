@@ -115,9 +115,10 @@
     if (sec) sectionObserver.observe(sec);
   });
 
-  // 4b. Rapid Multilingual "Entropy" Swivel (Global + Indian Languages)
+  // 4b. Hover-Triggered Rapid Multilingual "Entropy" Swivel
   const entropyWordEl = document.getElementById('entropy-word');
-  if (entropyWordEl) {
+  const entropyWrapEl = entropyWordEl?.closest('.entropy-swivel-wrap');
+  if (entropyWordEl && entropyWrapEl) {
     const ENTROPY_WORDS = [
       'entropy',      // English
       'एन्ट्रॉपी',     // Hindi
@@ -134,11 +135,12 @@
       'εντροπία'      // Greek
     ];
     let entIdx = 0;
-    setInterval(() => {
+    let swivelTimer = null;
+
+    function swapEntropyWord(nextWord) {
       entropyWordEl.classList.add('swivel-out');
       setTimeout(() => {
-        entIdx = (entIdx + 1) % ENTROPY_WORDS.length;
-        entropyWordEl.textContent = ENTROPY_WORDS[entIdx];
+        entropyWordEl.textContent = nextWord;
         entropyWordEl.classList.remove('swivel-out');
         entropyWordEl.classList.add('swivel-in');
         requestAnimationFrame(() => {
@@ -146,8 +148,27 @@
             entropyWordEl.classList.remove('swivel-in');
           });
         });
-      }, 75);
-    }, 340);
+      }, 65);
+    }
+
+    entropyWrapEl.addEventListener('mouseenter', () => {
+      if (swivelTimer) return;
+      entIdx = (entIdx + 1) % ENTROPY_WORDS.length;
+      swapEntropyWord(ENTROPY_WORDS[entIdx]);
+      swivelTimer = setInterval(() => {
+        entIdx = (entIdx + 1) % ENTROPY_WORDS.length;
+        swapEntropyWord(ENTROPY_WORDS[entIdx]);
+      }, 240);
+    });
+
+    entropyWrapEl.addEventListener('mouseleave', () => {
+      clearInterval(swivelTimer);
+      swivelTimer = null;
+      entIdx = 0;
+      if (entropyWordEl.textContent !== 'entropy') {
+        swapEntropyWord('entropy');
+      }
+    });
   }
 
   const tickerEl = document.getElementById('core-ticker');
