@@ -191,7 +191,7 @@
   audioBtn?.addEventListener('click', () => {
     const on = window.TorsionAudio?.toggle();
     audioBtn.classList.toggle('audio-on', Boolean(on));
-    if (audioLabel) audioLabel.textContent = on ? 'SOUND: ON' : 'SOUND: OFF';
+    if (audioLabel) audioLabel.textContent = on ? 'Sound: On' : 'Sound: Off';
   });
 
   // 6. Interactive Torsion Terminal
