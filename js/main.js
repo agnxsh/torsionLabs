@@ -65,15 +65,54 @@
 
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-  // 4. Hero Torsion Field Mode Switcher & Live Ticker
+  // 4. Hero Torsion Field Mode Switcher, Scroll-Spy Color Shifts & Live Ticker
   const fieldPills = document.querySelectorAll('.field-pill');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const SECTION_THEMES = {
+    hero:               { color: 'cyan',    twist: 1.2, accent: '#2b7fff', mode: 'orchestrate' },
+    factory:            { color: 'emerald', twist: 1.6, accent: '#10b981', mode: 'factory' },
+    orchestration:      { color: 'cyan',    twist: 1.4, accent: '#2b7fff', mode: 'orchestrate' },
+    'media-ai':         { color: 'violet',  twist: 2.0, accent: '#7c5cff', mode: 'media' },
+    ethereum:           { color: 'amber',   twist: 2.6, accent: '#d9822b', mode: 'ethereum' },
+    'terminal-section': { color: 'cyan',    twist: 1.2, accent: '#2b7fff', mode: 'orchestrate' }
+  };
+
+  function applyTheme(themeKey) {
+    const t = SECTION_THEMES[themeKey];
+    if (!t) return;
+    window.TorsionField?.setMode(t.color, t.twist);
+    document.documentElement.style.setProperty('--cyan', t.accent);
+
+    fieldPills.forEach((p) => p.classList.toggle('active', p.dataset.mode === t.mode));
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${themeKey}`);
+    });
+  }
+
   fieldPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       fieldPills.forEach((p) => p.classList.remove('active'));
       pill.classList.add('active');
       window.TorsionField?.setMode(pill.dataset.color, Number(pill.dataset.twist));
       window.TorsionAudio?.blip(600);
+      if (pill.dataset.target) {
+        document.querySelector(pill.dataset.target)?.scrollIntoView({ behavior: 'smooth' });
+      }
     });
+  });
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        applyTheme(entry.target.id);
+      }
+    });
+  }, { rootMargin: '-35% 0px -35% 0px', threshold: 0.05 });
+
+  Object.keys(SECTION_THEMES).forEach((id) => {
+    const sec = document.getElementById(id);
+    if (sec) sectionObserver.observe(sec);
   });
 
   const tickerEl = document.getElementById('core-ticker');

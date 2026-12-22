@@ -253,8 +253,9 @@ main, header, footer {
   transition: color 0.2s ease;
 }
 
-.nav-link:hover { color: var(--text); }
-.nav-num { color: var(--cyan); margin-right: 0.25rem; }
+.nav-link:hover,
+.nav-link.active { color: var(--text); }
+.nav-num { color: var(--cyan); margin-right: 0.25rem; transition: color 0.5s ease; }
 
 .hud-actions {
   display: flex;
@@ -437,7 +438,8 @@ main, header, footer {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   cursor: pointer;
-  transition: all 0.2s ease;
+  outline: none;
+  transition: all 0.25s ease;
 }
 
 .field-pill:hover {
@@ -446,9 +448,9 @@ main, header, footer {
 }
 
 .field-pill.active {
-  color: var(--cyan);
-  border-color: rgba(0, 240, 255, 0.5);
-  background: rgba(0, 240, 255, 0.1);
+  color: var(--text);
+  border-color: var(--cyan);
+  background: rgba(43, 127, 255, 0.14);
 }
 
 /* Hero Core Telemetry Card */
