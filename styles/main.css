@@ -143,23 +143,40 @@ main, header, footer {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.65rem;
   text-decoration: none;
   color: var(--text);
+  flex-shrink: 0;
 }
 
-.brand-logo-img {
-  width: 34px;
-  height: 34px;
+.brand-ring {
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid rgba(43, 127, 255, 0.4);
+  flex-shrink: 0;
+  background: radial-gradient(circle, #020306 42%, rgba(0, 85, 255, 0.85) 75%, transparent 100%);
+  box-shadow: 0 0 12px rgba(0, 85, 255, 0.45);
 }
 
-.brand-warped {
-  font-family: var(--font-glassure);
-  font-weight: 400;
-  letter-spacing: 0.04em;
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
 }
 
 .hero-wordmark-lockup {
@@ -184,30 +201,6 @@ main, header, footer {
   line-height: 1.15;
   letter-spacing: 0.14em;
   color: #93a8cf;
-}
-
-@keyframes slowSpin {
-  to { transform: rotate(360deg); }
-}
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.05;
-}
-
-.brand-name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.12em;
-}
-
-.brand-sub {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
-  color: var(--cyan);
 }
 
 .hud-telemetry {
