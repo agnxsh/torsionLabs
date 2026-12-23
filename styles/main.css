@@ -17,36 +17,42 @@
 }
 
 html[data-theme="light"] {
-  --bg: #f4f7fc;
-  --bg-elevated: rgba(255, 255, 255, 0.78);
-  --bg-solid: #ffffff;
-  --border: rgba(15, 23, 42, 0.1);
-  --border-bright: rgba(0, 80, 224, 0.35);
-  --text: #0b1120;
-  --text-muted: #475569;
-  --cyan: #0050e0;
-  --cobalt: #0040c1;
+  --bg: #ece8df;
+  --bg-elevated: rgba(252, 249, 243, 0.74);
+  --bg-solid: #f5f2eb;
+  --border: rgba(30, 41, 59, 0.11);
+  --border-bright: rgba(37, 99, 235, 0.36);
+  --text: #161e2e;
+  --text-muted: #4b5568;
+  --cyan: #1d4ed8;
+  --cobalt: #1e40af;
   --violet: #6d28d9;
   --amber: #b45309;
   --emerald: #047857;
 }
 
 html[data-theme="light"] .vignette-overlay {
-  background: radial-gradient(circle at 50% 45%, transparent 40%, rgba(226, 234, 248, 0.65) 100%);
+  background: radial-gradient(circle at 50% 42%, transparent 35%, rgba(214, 218, 232, 0.55) 100%);
 }
 
 html[data-theme="light"] .hud-header {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(249, 246, 240, 0.78);
 }
 
 html[data-theme="light"] .glass-panel {
-  box-shadow: 0 16px 44px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  box-shadow: 0 14px 40px rgba(30, 41, 59, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
 }
 
 html[data-theme="light"] .gradient-text {
-  background: linear-gradient(120deg, #0b1120 0%, #0050e0 100%);
+  background: linear-gradient(120deg, #1d4ed8 0%, #7c3aed 55%, #0d9488 100%);
   -webkit-background-clip: text;
   background-clip: text;
+}
+
+html[data-theme="light"] .tag-pill {
+  background: rgba(29, 78, 216, 0.08);
+  border-color: rgba(29, 78, 216, 0.28);
+  color: #1d4ed8;
 }
 
 html[data-theme="light"] .graph-stage,
@@ -54,7 +60,7 @@ html[data-theme="light"] .swarm-console,
 html[data-theme="light"] .media-visual,
 html[data-theme="light"] .core-ticker,
 html[data-theme="light"] .terminal-input-row {
-  background: rgba(241, 245, 253, 0.88);
+  background: rgba(235, 232, 224, 0.85);
 }
 
 html[data-theme="light"] .log-entry,
@@ -394,19 +400,22 @@ main, header, footer {
 
 .tag-pill {
   display: inline-block;
-  padding: 0.35rem 0.8rem;
-  border-radius: 999px;
+  max-width: 100%;
+  padding: 0.38rem 0.8rem;
+  border-radius: 14px;
   border: 1px solid rgba(0, 240, 255, 0.3);
   background: rgba(0, 240, 255, 0.07);
   color: var(--cyan);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  white-space: normal;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 6vw, 4.85rem);
-  line-height: 1.02;
+  font-size: clamp(2rem, 5.5vw, 4.6rem);
+  line-height: 1.06;
   letter-spacing: -0.03em;
   margin: 1.2rem 0 1.25rem;
 }
@@ -422,15 +431,16 @@ main, header, footer {
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 1.25em;
+  min-height: 1.45em;
+  padding: 0.06em 0;
   perspective: 600px;
   cursor: pointer;
 }
 
 .entropy-word {
   display: inline-block;
-  font-size: clamp(2rem, 4.8vw, 4.3rem);
-  line-height: 1.15;
+  font-size: clamp(1.9rem, 4.8vw, 4.2rem);
+  line-height: 1.32;
   white-space: nowrap;
   transform-origin: center center;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;

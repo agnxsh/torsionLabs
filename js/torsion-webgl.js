@@ -129,17 +129,18 @@
       float innerVoid = smoothstep(0.10, 0.36, r);
 
       vec3 darkBase = vec3(0.004, 0.007, 0.016);
-      vec3 lightBase = vec3(0.945, 0.965, 0.992);
+      vec3 lightBase = vec3(0.922, 0.908, 0.875);
       vec3 glow = mix(u_colA, u_colB, n2);
       float energy = halo * 0.55 + (n1 * 0.10 + filament * 0.16) * innerVoid;
 
       vec3 darkCol = darkBase + glow * energy;
-      vec3 lightCol = lightBase - (vec3(0.45, 0.30, 0.05) * energy * 0.55);
+      vec3 pastelTint = mix(vec3(0.28, 0.48, 0.95), vec3(0.58, 0.36, 0.92), n2);
+      vec3 lightCol = mix(lightBase, pastelTint, clamp(energy * 0.62 + n1 * 0.18, 0.0, 0.52));
       vec3 col = mix(darkCol, lightCol, u_light);
 
       // Subtle mouse energy core
       float mGlow = exp(-dist * 4.6) * 0.09;
-      col += mix(u_colB * mGlow, -vec3(0.06, 0.04, 0.0) * mGlow, u_light);
+      col += mix(u_colB * mGlow, vec3(-0.08, -0.02, 0.10) * mGlow, u_light);
 
       outColor = vec4(col, 1.0);
     }
