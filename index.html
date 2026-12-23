@@ -8,51 +8,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
-  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/main.css?v=1798019521" />
 </head>
 <body class="is-loading">
-  <!-- Hyper 3D Boot Loader (Three.js) -->
+  <!-- Minimal Domain Loader -->
   <div id="torsion-loader" class="torsion-loader" role="dialog" aria-label="Torsion Labs initializing">
     <canvas id="loader-canvas" aria-hidden="true"></canvas>
-    <div class="loader-sweep" aria-hidden="true"></div>
-    <div class="loader-scanlines" aria-hidden="true"></div>
-    <div class="loader-vignette" aria-hidden="true"></div>
-    <div id="loader-flash" class="loader-flash" aria-hidden="true"></div>
-
-    <div class="loader-hud">
-      <div class="hud-corner tl mono">
-        <span>Torsion Labs // Boot.seq v4.2</span>
-        <span id="loader-coords">X 0.000  Y 0.000  Z 12.000</span>
+    <canvas id="loader-particles" aria-hidden="true"></canvas>
+    <canvas id="loader-fg" aria-hidden="true"></canvas>
+    <div class="loader-top">
+      <span class="loader-brand">Torsion Labs</span>
+      <button id="loader-skip" class="loader-skip" type="button">Skip <kbd>Esc</kbd></button>
+    </div>
+    <div class="loader-bottom">
+      <div class="loader-scene">
+        <span id="loader-scene-idx" class="loader-scene-idx mono">01 / 05</span>
+        <span id="loader-scene-name" class="loader-scene-name">AI Orchestration</span>
+        <span id="loader-pct" class="loader-pct mono">00%</span>
       </div>
-      <div class="hud-corner tr">
-        <button id="loader-skip" class="loader-skip mono" type="button">Skip [ESC]</button>
-      </div>
-      <div class="hud-corner bl mono" id="loader-telemetry">Frames in flight 000 · Warp 0.0c</div>
-      <div class="hud-corner br mono" id="loader-hash">0x0000000000000000</div>
-
-      <div class="loader-core">
-        <div id="loader-title" class="loader-title" data-text="Torsion Labs">Torsion Labs</div>
-        <div id="loader-pct" class="loader-pct">000%</div>
-        <div id="loader-status" class="loader-status mono">Initializing digital factory...</div>
-        <div class="loader-chips">
-          <span class="loader-chip" style="--chip:#3b82f6"><i></i>Research</span>
-          <span class="loader-chip" style="--chip:#22d3ee"><i></i>Agents</span>
-          <span class="loader-chip" style="--chip:#a78bfa"><i></i>Voice &amp; Video</span>
-          <span class="loader-chip" style="--chip:#f472b6"><i></i>Growth</span>
-          <span class="loader-chip" style="--chip:#f59e0b"><i></i>Ethereum</span>
-          <span class="loader-chip" style="--chip:#10b981"><i></i>PQAI</span>
-        </div>
-        <div class="loader-bar-track" aria-hidden="true">
-          <div id="loader-bar-fill" class="loader-bar-fill"></div>
-        </div>
+      <div id="loader-caption" class="loader-caption mono">Routing work across models and agent swarms</div>
+      <div class="loader-segments" aria-hidden="true">
+        <span><i style="--seg:#60a5fa"></i></span>
+        <span><i style="--seg:#e879f9"></i></span>
+        <span><i style="--seg:#34d399"></i></span>
+        <span><i style="--seg:#818cf8"></i></span>
+        <span><i style="--seg:#22d3ee"></i></span>
       </div>
     </div>
   </div>
@@ -480,9 +460,9 @@
     </div>
   </div>
 
-  <script defer src="js/torsion-webgl.js"></script>
-  <script defer src="js/labs.js"></script>
-  <script defer src="js/main.js"></script>
-  <script type="module" src="js/loader3d.js"></script>
+  <script defer src="js/torsion-webgl.js?v=1798019521"></script>
+  <script defer src="js/labs.js?v=1798019521"></script>
+  <script defer src="js/main.js?v=1798019521"></script>
+  <script defer src="js/loader.js?v=1798019521"></script>
 </body>
 </html>

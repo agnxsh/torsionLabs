@@ -7,6 +7,7 @@
     if (l && !l.classList.contains('done')) {
       l.classList.add('done');
       document.body.classList.remove('is-loading');
+      window.dispatchEvent(new Event('torsion:ready'));
       setTimeout(() => { l.style.display = 'none'; }, 750);
     }
   }, 14000);
@@ -163,10 +164,19 @@
       }, 480);
     }
 
-    setInterval(() => {
-      entIdx = (entIdx + 1) % ENTROPY_WORDS.length;
-      swapEntropyWord(ENTROPY_WORDS[entIdx]);
-    }, 2600);
+    let entropyStarted = false;
+    function startEntropySwivel() {
+      if (entropyStarted) return;
+      entropyStarted = true;
+      setInterval(() => {
+        entIdx = (entIdx + 1) % ENTROPY_WORDS.length;
+        swapEntropyWord(ENTROPY_WORDS[entIdx]);
+      }, 2600);
+    }
+    // Only begin cycling languages once the loader completes or is skipped
+    const bootLoader = document.getElementById('torsion-loader');
+    if (!bootLoader || bootLoader.classList.contains('done')) startEntropySwivel();
+    else window.addEventListener('torsion:ready', startEntropySwivel, { once: true });
   }
 
   const tickerEl = document.getElementById('core-ticker');
