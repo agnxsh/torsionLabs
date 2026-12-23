@@ -401,16 +401,16 @@ main, header, footer {
   line-height: 1.15;
   white-space: nowrap;
   transform-origin: center center;
-  transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.08s ease;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
 }
 
 .entropy-word.swivel-out {
-  transform: rotateX(75deg) translateY(-4px);
+  transform: rotateX(48deg) translateY(-6px);
   opacity: 0;
 }
 
 .entropy-word.swivel-in {
-  transform: rotateX(-75deg) translateY(4px);
+  transform: rotateX(-48deg) translateY(6px);
   opacity: 0;
 }
 
