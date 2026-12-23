@@ -13,17 +13,17 @@
     scroll: 0,
     isLight: 0,
     targetIsLight: 0,
-    colorA: [0.0, 0.22, 0.72],   // Deep Cobalt Blue
-    colorB: [0.04, 0.38, 0.88],  // Subtle Royal Blue
-    targetColorA: [0.0, 0.22, 0.72],
-    targetColorB: [0.04, 0.38, 0.88]
+    colorA: [0.04, 0.32, 0.92],   // Rich Torsion Cobalt Blue
+    colorB: [0.16, 0.56, 1.0],    // Luminous Azure
+    targetColorA: [0.04, 0.32, 0.92],
+    targetColorB: [0.16, 0.56, 1.0]
   };
 
   const PALETTES = {
-    cyan:    { a: [0.0, 0.22, 0.72],  b: [0.04, 0.38, 0.88] },
-    violet:  { a: [0.18, 0.16, 0.68], b: [0.38, 0.24, 0.76] },
-    amber:   { a: [0.0, 0.24, 0.68], b: [0.68, 0.42, 0.08] },
-    emerald: { a: [0.0, 0.26, 0.68], b: [0.06, 0.52, 0.38] }
+    cyan:    { a: [0.04, 0.32, 0.92], b: [0.16, 0.56, 1.0] },
+    violet:  { a: [0.24, 0.24, 0.86], b: [0.54, 0.34, 0.96] },
+    amber:   { a: [0.08, 0.36, 0.88], b: [0.90, 0.54, 0.12] },
+    emerald: { a: [0.04, 0.40, 0.88], b: [0.08, 0.70, 0.54] }
   };
 
   window.TorsionField = {
@@ -125,22 +125,23 @@
       float filament = pow(1.0 - smoothstep(0.0, 0.22, ring), 2.5);
 
       float haloDist = abs(r - 0.38);
-      float halo = exp(-haloDist * 5.8) * 0.42;
-      float innerVoid = smoothstep(0.10, 0.36, r);
+      float halo = exp(-haloDist * 4.4) * 0.62;
+      float innerVoid = smoothstep(0.08, 0.34, r);
 
-      vec3 darkBase = vec3(0.004, 0.007, 0.016);
-      vec3 lightBase = vec3(0.922, 0.908, 0.875);
+      vec3 darkBase = vec3(0.012, 0.020, 0.048);
+      vec3 lightBase = vec3(0.845, 0.890, 0.955);
       vec3 glow = mix(u_colA, u_colB, n2);
-      float energy = halo * 0.55 + (n1 * 0.10 + filament * 0.16) * innerVoid;
+      float energy = halo * 0.72 + (n1 * 0.20 + filament * 0.30) * innerVoid;
 
-      vec3 darkCol = darkBase + glow * energy;
-      vec3 pastelTint = mix(vec3(0.28, 0.48, 0.95), vec3(0.58, 0.36, 0.92), n2);
-      vec3 lightCol = mix(lightBase, pastelTint, clamp(energy * 0.62 + n1 * 0.18, 0.0, 0.52));
+      vec3 darkCol = darkBase + glow * energy * 0.82;
+      vec3 lightTint = mix(u_colA, u_colB, n2) * 0.85 + vec3(0.10, 0.14, 0.20);
+      float lightBlend = clamp(halo * 0.65 + filament * 0.34 + n1 * 0.22, 0.0, 0.62);
+      vec3 lightCol = mix(lightBase, lightTint, lightBlend);
       vec3 col = mix(darkCol, lightCol, u_light);
 
       // Subtle mouse energy core
-      float mGlow = exp(-dist * 4.6) * 0.09;
-      col += mix(u_colB * mGlow, vec3(-0.08, -0.02, 0.10) * mGlow, u_light);
+      float mGlow = exp(-dist * 4.2) * 0.14;
+      col += mix(u_colB * mGlow, (u_colA - lightBase) * mGlow * 0.8, u_light);
 
       outColor = vec4(col, 1.0);
     }
@@ -227,15 +228,18 @@
     let tick = 0;
     function draw2D() {
       tick += 0.015;
-      ctx.fillStyle = '#04050a';
+      const light = state.targetIsLight > 0.5;
+      ctx.fillStyle = light ? '#dce5f2' : '#050914';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       const cx = canvas.width * 0.5;
       const cy = canvas.height * 0.5;
       for (let i = 0; i < 24; i++) {
         const r = 40 + i * 24;
         ctx.beginPath();
-        ctx.strokeStyle = i % 2 === 0 ? 'rgba(0, 240, 255, 0.08)' : 'rgba(139, 92, 246, 0.08)';
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = light
+          ? (i % 2 === 0 ? 'rgba(29, 78, 216, 0.18)' : 'rgba(109, 40, 217, 0.14)')
+          : (i % 2 === 0 ? 'rgba(43, 127, 255, 0.18)' : 'rgba(124, 92, 255, 0.14)');
+        ctx.lineWidth = 1.4;
         ctx.ellipse(cx, cy, r, r * 0.62, tick + i * 0.14, 0, Math.PI * 2);
         ctx.stroke();
       }

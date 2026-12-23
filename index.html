@@ -3,14 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TORSION LABS — Digital Factory | AI Orchestration, Media AI & Ethereum Core</title>
+  <title>Torsion Labs — Digital Factory | AI Orchestration, Media AI &amp; Ethereum Core</title>
   <meta name="description" content="Torsion Labs is a digital factory incubating and solving deep research through engineering, app building, AI digital strategy, model orchestration agents, conversational & video AI, Ethereum block building, PQAI, and Ethereum core development." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles/main.css" />
 </head>
-<body>
+<body class="is-loading">
+  <!-- High-Tech Domain Boot Loader -->
+  <div id="torsion-loader" class="torsion-loader" role="dialog" aria-label="Torsion Labs initializing">
+    <div class="loader-topbar">
+      <span class="loader-meta mono">Torsion Labs · Boot Sequence v4.2</span>
+      <button id="loader-skip" class="loader-skip mono" type="button">Skip [ESC]</button>
+    </div>
+
+    <div class="loader-center">
+      <div class="loader-orbital">
+        <svg viewBox="0 0 140 140" class="loader-svg" aria-hidden="true">
+          <circle cx="70" cy="70" r="66" class="loader-ring-outer" />
+          <circle cx="70" cy="70" r="58" class="loader-ring-track" />
+          <circle cx="70" cy="70" r="58" class="loader-ring-progress" id="loader-ring-progress" />
+          <circle cx="70" cy="70" r="46" class="loader-ring-inner" />
+        </svg>
+        <div class="loader-pct-wrap">
+          <span id="loader-pct" class="loader-pct mono">00%</span>
+        </div>
+      </div>
+
+      <div class="loader-brand">Torsion Labs</div>
+      <div id="loader-status" class="loader-status mono">Initializing Digital Factory...</div>
+
+      <div class="loader-domains" role="list">
+        <div class="loader-domain" data-step="0" role="listitem">
+          <div class="domain-head">
+            <span class="domain-idx mono">01</span>
+            <span class="domain-name">Deep Research &amp; Engineering</span>
+            <span class="domain-state mono">STANDBY</span>
+          </div>
+          <div class="domain-sub">Incubation &amp; full-stack apps</div>
+        </div>
+        <div class="loader-domain" data-step="1" role="listitem">
+          <div class="domain-head">
+            <span class="domain-idx mono">02</span>
+            <span class="domain-name">AI Model Orchestration</span>
+            <span class="domain-state mono">STANDBY</span>
+          </div>
+          <div class="domain-sub">Multi-model routing &amp; agent swarms</div>
+        </div>
+        <div class="loader-domain" data-step="2" role="listitem">
+          <div class="domain-head">
+            <span class="domain-idx mono">03</span>
+            <span class="domain-name">Conversational &amp; Video AI</span>
+            <span class="domain-state mono">STANDBY</span>
+          </div>
+          <div class="domain-sub">Duplex voice &amp; neural video synthesis</div>
+        </div>
+        <div class="loader-domain" data-step="3" role="listitem">
+          <div class="domain-head">
+            <span class="domain-idx mono">04</span>
+            <span class="domain-name">Social &amp; Digital Strategy</span>
+            <span class="domain-state mono">STANDBY</span>
+          </div>
+          <div class="domain-sub">AI content engines &amp; growth</div>
+        </div>
+        <div class="loader-domain" data-step="4" role="listitem">
+          <div class="domain-head">
+            <span class="domain-idx mono">05</span>
+            <span class="domain-name">Ethereum Block Builder</span>
+            <span class="domain-state mono">STANDBY</span>
+          </div>
+          <div class="domain-sub">MEV bundles &amp; private orderflow</div>
+        </div>
+        <div class="loader-domain" data-step="5" role="listitem">
+          <div class="domain-head">
+            <span class="domain-idx mono">06</span>
+            <span class="domain-name">PQAI &amp; Ethereum Core</span>
+            <span class="domain-state mono">STANDBY</span>
+          </div>
+          <div class="domain-sub">Post-quantum proofs &amp; protocol R&amp;D</div>
+        </div>
+      </div>
+
+      <div class="loader-bar-track" aria-hidden="true">
+        <div id="loader-bar-fill" class="loader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- WebGL2 Torsion Field Canvas -->
   <canvas id="torsion-canvas" aria-hidden="true"></canvas>
   <div class="noise-overlay" aria-hidden="true"></div>
@@ -28,7 +108,7 @@
 
     <div class="hud-telemetry" aria-label="Live factory telemetry">
       <span class="pulse-dot"></span>
-      <span class="mono">Factory Online</span>
+      <span>Factory Online</span>
       <span class="sep">//</span>
       <span class="mono" id="hud-block">ETH #21,490,812</span>
       <span class="sep">//</span>
@@ -44,13 +124,13 @@
     </nav>
 
     <div class="hud-actions">
-      <div class="theme-switcher mono" role="group" aria-label="Theme mode">
+      <div class="theme-switcher" role="group" aria-label="Theme mode">
         <button class="theme-btn" data-theme-choice="light" type="button" title="Light theme">Light</button>
         <button class="theme-btn" data-theme-choice="dark" type="button" title="Dark theme">Dark</button>
         <button class="theme-btn active" data-theme-choice="system" type="button" title="Follow system theme">System</button>
       </div>
-      <button id="cmd-trigger" class="hud-btn hud-btn-primary mono magnetic" type="button" data-strength="15" aria-label="Open command console">
-        <span>⌘K</span>
+      <button id="cmd-trigger" class="hud-btn hud-btn-primary magnetic" type="button" data-strength="15" aria-label="Open command console">
+        <span class="mono">⌘K</span>
         <span class="cmd-label">Console</span>
       </button>
     </div>
@@ -61,7 +141,7 @@
     <section id="hero" class="hero-section">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="eyebrow mono reveal">
+          <div class="eyebrow reveal">
             <span class="tag-pill">Since 2025 · Research → Engineering → Protocol → Distribution</span>
           </div>
           <h1 class="hero-title reveal">
@@ -83,7 +163,7 @@
 
           <!-- Interactive Torsion Field Mode Switcher -->
           <div class="hero-field-controls reveal">
-            <div class="field-label mono">Torsion Field Resonance</div>
+            <div class="field-label">Torsion Field Resonance</div>
             <div class="field-pills" role="group" aria-label="Torsion field modes">
               <button class="field-pill active" data-mode="orchestrate" data-target="#orchestration" data-twist="1.4" data-color="cyan" type="button">01. AI Orchestration</button>
               <button class="field-pill" data-mode="media" data-target="#media-ai" data-twist="2.0" data-color="violet" type="button">02. Video &amp; Voice AI</button>
@@ -96,28 +176,28 @@
         <!-- Live Torsion Core Readout Card -->
         <aside class="hero-core-card glass-panel reveal">
           <div class="panel-header">
-            <span class="mono panel-title">Torsion Core · Telemetry</span>
-            <span class="status-badge mono">Nominal</span>
+            <span class="panel-title">Torsion Core · Telemetry</span>
+            <span class="status-badge">Nominal</span>
           </div>
           <div class="core-metrics">
             <div class="metric-item">
-              <span class="metric-label mono">Orchestration Latency</span>
-              <span class="metric-value" id="metric-latency">42 ms</span>
+              <span class="metric-label">Orchestration Latency</span>
+              <span class="metric-value mono" id="metric-latency">42 ms</span>
               <div class="metric-bar"><div class="metric-fill cyan" style="width: 88%"></div></div>
             </div>
             <div class="metric-item">
-              <span class="metric-label mono">Video / Voice Synthesis</span>
-              <span class="metric-value" id="metric-fps">120 fps</span>
+              <span class="metric-label">Video / Voice Synthesis</span>
+              <span class="metric-value mono" id="metric-fps">120 fps</span>
               <div class="metric-bar"><div class="metric-fill violet" style="width: 94%"></div></div>
             </div>
             <div class="metric-item">
-              <span class="metric-label mono">Builder MEV Capture</span>
-              <span class="metric-value" id="metric-mev">99.42%</span>
+              <span class="metric-label">Builder MEV Capture</span>
+              <span class="metric-value mono" id="metric-mev">99.42%</span>
               <div class="metric-bar"><div class="metric-fill amber" style="width: 96%"></div></div>
             </div>
             <div class="metric-item">
-              <span class="metric-label mono">PQAI Verification</span>
-              <span class="metric-value" id="metric-pqai">0.84 ms</span>
+              <span class="metric-label">PQAI Verification</span>
+              <span class="metric-value mono" id="metric-pqai">0.84 ms</span>
               <div class="metric-bar"><div class="metric-fill emerald" style="width: 91%"></div></div>
             </div>
           </div>
@@ -127,7 +207,7 @@
         </aside>
       </div>
 
-      <div class="scroll-cue mono">
+      <div class="scroll-cue">
         <span>Scroll to inspect systems</span>
         <div class="scroll-line"></div>
       </div>
@@ -137,7 +217,7 @@
     <section id="factory" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index mono">01 · The Digital Factory</span>
+          <span class="section-index">01 · The Digital Factory</span>
           <h2 class="section-title">One roof. Zero handoff friction.</h2>
           <p class="section-subtitle">
             Research, engineering, media, and protocol — fused into one factory.
@@ -148,7 +228,7 @@
           <article class="pillar-card glass-panel spotlight-card reveal" data-accent="cyan">
             <div class="pillar-top">
               <span class="pillar-num mono">01</span>
-              <span class="pillar-tag mono">AI Orchestration</span>
+              <span class="pillar-tag">AI Orchestration</span>
             </div>
             <h3>Model Orchestration &amp; Agents</h3>
             <p>
@@ -159,7 +239,7 @@
           <article class="pillar-card glass-panel spotlight-card reveal" data-accent="violet">
             <div class="pillar-top">
               <span class="pillar-num mono">02</span>
-              <span class="pillar-tag mono">Media &amp; Voice AI</span>
+              <span class="pillar-tag">Media &amp; Voice AI</span>
             </div>
             <h3>Conversational &amp; Video AI</h3>
             <p>
@@ -170,7 +250,7 @@
           <article class="pillar-card glass-panel spotlight-card reveal" data-accent="amber">
             <div class="pillar-top">
               <span class="pillar-num mono">03</span>
-              <span class="pillar-tag mono">Ethereum &amp; PQAI</span>
+              <span class="pillar-tag">Ethereum &amp; PQAI</span>
             </div>
             <h3>Block Builder, PQAI &amp; Core Dev</h3>
             <p>
@@ -181,7 +261,7 @@
           <article class="pillar-card glass-panel spotlight-card reveal" data-accent="emerald">
             <div class="pillar-top">
               <span class="pillar-num mono">04</span>
-              <span class="pillar-tag mono">Incubation &amp; Growth</span>
+              <span class="pillar-tag">Incubation &amp; Growth</span>
             </div>
             <h3>Apps, Content &amp; Digital Strategy</h3>
             <p>
@@ -196,7 +276,7 @@
     <section id="orchestration" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index mono">02 · AI Model Orchestration Lab</span>
+          <span class="section-index">02 · AI Model Orchestration Lab</span>
           <h2 class="section-title">Watch the agent swarm execute.</h2>
           <p class="section-subtitle">
             Dispatch a workload to see how our orchestration layer routes models, verifies outputs, and ships.
@@ -206,13 +286,13 @@
         <div class="lab-shell glass-panel reveal">
           <div class="lab-toolbar">
             <div class="lab-presets" role="group" aria-label="Agent simulation tasks">
-              <button class="preset-btn active mono" data-task="research-app" type="button">Incubate AI App</button>
-              <button class="preset-btn mono" data-task="video-campaign" type="button">Social Video Engine</button>
-              <button class="preset-btn mono" data-task="mev-block" type="button">Build ETH Block</button>
-              <button class="preset-btn mono" data-task="pqai-audit" type="button">Run PQAI Proof</button>
+              <button class="preset-btn active" data-task="research-app" type="button">Incubate AI App</button>
+              <button class="preset-btn" data-task="video-campaign" type="button">Social Video Engine</button>
+              <button class="preset-btn" data-task="mev-block" type="button">Build ETH Block</button>
+              <button class="preset-btn" data-task="pqai-audit" type="button">Run PQAI Proof</button>
             </div>
-            <button id="spawn-task-btn" class="btn btn-primary btn-sm mono" type="button">
-              ▶ DISPATCH SWARM
+            <button id="spawn-task-btn" class="btn btn-primary btn-sm" type="button">
+              ▶ Dispatch Swarm
             </button>
           </div>
 
@@ -220,12 +300,12 @@
             <div class="graph-stage">
               <canvas id="agent-graph-canvas"></canvas>
               <div class="graph-overlay mono">
-                <span id="graph-status">IDLE // READY FOR DISPATCH</span>
+                <span id="graph-status">Idle · Ready for dispatch</span>
               </div>
             </div>
             <div class="swarm-console">
               <div class="console-header mono">
-                <span>EXECUTION STREAM</span>
+                <span>Execution Stream</span>
                 <span id="swarm-throughput">0.0 tok/s</span>
               </div>
               <div class="console-logs mono" id="swarm-logs" aria-live="polite"></div>
@@ -239,7 +319,7 @@
     <section id="media-ai" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index mono">03 · Conversational, Video AI &amp; Content Factory</span>
+          <span class="section-index">03 · Conversational, Video AI &amp; Content Factory</span>
           <h2 class="section-title">Multimodal intelligence at cultural speed.</h2>
           <p class="section-subtitle">
             Real-time voice agents, generative video pipelines, and AI social content engines.
@@ -250,16 +330,16 @@
           <div class="media-visual">
             <canvas id="media-wave-canvas"></canvas>
             <div class="media-hud mono">
-              <span id="media-mode-label">MODE: CONVERSATIONAL VOICE AI</span>
-              <span id="media-latency-label">LATENCY: 148ms</span>
+              <span id="media-mode-label">Mode: Conversational Voice AI</span>
+              <span id="media-latency-label">Latency: 148ms</span>
             </div>
           </div>
 
           <div class="media-controls">
             <div class="media-tabs">
-              <button class="media-tab active mono" data-media="voice" type="button">Conversational AI</button>
-              <button class="media-tab mono" data-media="video" type="button">Video AI Models</button>
-              <button class="media-tab mono" data-media="strategy" type="button">Social &amp; Digital Strategy</button>
+              <button class="media-tab active" data-media="voice" type="button">Conversational AI</button>
+              <button class="media-tab" data-media="video" type="button">Video AI Models</button>
+              <button class="media-tab" data-media="strategy" type="button">Social &amp; Digital Strategy</button>
             </div>
 
             <div class="media-copy" id="media-copy">
@@ -275,10 +355,10 @@
             </div>
 
             <div class="media-synth-bar">
-              <button id="media-pulse-btn" class="btn btn-ghost btn-sm mono" type="button">
-                ⚡ TRIGGER SYNTHESIS BURST
+              <button id="media-pulse-btn" class="btn btn-ghost btn-sm" type="button">
+                ⚡ Trigger Synthesis Burst
               </button>
-              <span class="mono muted-note" id="media-burst-status">Standing by...</span>
+              <span class="muted-note" id="media-burst-status">Standing by...</span>
             </div>
           </div>
         </div>
@@ -289,7 +369,7 @@
     <section id="ethereum" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index mono">04 · Ethereum Block Builder, PQAI &amp; Core Dev</span>
+          <span class="section-index">04 · Ethereum Block Builder, PQAI &amp; Core Dev</span>
           <h2 class="section-title">Hardened at the base layer.</h2>
           <p class="section-subtitle">
             High-throughput block building, Post-Quantum AI (PQAI), and Ethereum core R&amp;D.
@@ -299,9 +379,9 @@
         <div class="eth-grid">
           <div class="eth-builder-panel glass-panel reveal">
             <div class="panel-header">
-              <span class="mono panel-title">LIVE BLOCK BUILDER // SLOT SIMULATOR</span>
-              <button id="pqai-toggle" class="pqai-pill active mono" type="button">
-                PQAI SHIELD: ON
+              <span class="panel-title">Live Block Builder · Slot Simulator</span>
+              <button id="pqai-toggle" class="pqai-pill active" type="button">
+                PQAI Shield: On
               </button>
             </div>
 
@@ -310,25 +390,25 @@
             </div>
 
             <div class="block-footer mono">
-              <span>PROFIT BID: <strong id="eth-bid">0.4821 ETH</strong></span>
-              <span>BUNDLE TXS: <strong id="eth-txs">184</strong></span>
-              <span>GAS USED: <strong id="eth-gas">28.4M / 30M</strong></span>
+              <span>Profit Bid: <strong id="eth-bid">0.4821 ETH</strong></span>
+              <span>Bundle Txs: <strong id="eth-txs">184</strong></span>
+              <span>Gas Used: <strong id="eth-gas">28.4M / 30M</strong></span>
             </div>
           </div>
 
           <div class="eth-pillars">
             <div class="eth-card glass-panel reveal">
-              <span class="mono eth-tag">01 · Block Building</span>
+              <span class="eth-tag">01 · Block Building</span>
               <h3>Deterministic MEV &amp; Orderflow</h3>
               <p>Low-latency Rust/Go simulation, private orderflow auctions, and optimal bundle packing.</p>
             </div>
             <div class="eth-card glass-panel reveal">
-              <span class="mono eth-tag">02 · PQAI Research</span>
+              <span class="eth-tag">02 · PQAI Research</span>
               <h3>Post-Quantum AI &amp; Cryptography</h3>
               <p>Lattice-based signatures and verifiable AI inference for quantum-resilient state.</p>
             </div>
             <div class="eth-card glass-panel reveal">
-              <span class="mono eth-tag">03 · Core Development</span>
+              <span class="eth-tag">03 · Core Development</span>
               <h3>Ethereum Protocol R&amp;D</h3>
               <p>Execution-layer specs, P2P networking, and client performance optimizations.</p>
             </div>
@@ -341,10 +421,10 @@
     <section id="terminal-section" class="section">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-index mono">05 · Torsion Console</span>
+          <span class="section-index">05 · Torsion Console</span>
           <h2 class="section-title">Query the factory directly.</h2>
           <p class="section-subtitle">
-            Try <code>help</code>, <code>services</code>, <code>eth</code>, <code>pqai</code>, <code>agents</code>, or <code>incubate &lt;idea&gt;</code>.
+            Try <code class="mono">help</code>, <code class="mono">services</code>, <code class="mono">eth</code>, <code class="mono">pqai</code>, <code class="mono">agents</code>, or <code class="mono">incubate &lt;idea&gt;</code>.
           </p>
         </div>
 
@@ -354,10 +434,10 @@
               <span></span><span></span><span></span>
             </div>
             <span class="mono chrome-title">torsion-labs@factory:~ (v4.2.0-pqai)</span>
-            <button id="terminal-clear" class="mono chrome-btn" type="button">CLEAR</button>
+            <button id="terminal-clear" class="chrome-btn" type="button">Clear</button>
           </div>
           <div class="terminal-body mono" id="terminal-output">
-            <div class="term-line"><span class="term-accent">TORSION LABS OS [Build 2026.12]</span> — Digital Factory Command Interface</div>
+            <div class="term-line"><span class="term-accent">Torsion Labs OS [Build 2026.12]</span> — Digital Factory Command Interface</div>
             <div class="term-line muted">Type <span class="term-cmd">help</span> to list available modules, or <span class="term-cmd">incubate &lt;concept&gt;</span> to generate an execution blueprint.</div>
           </div>
           <form class="terminal-input-row" id="terminal-form">
@@ -380,26 +460,26 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-name">TORSION LABS</span>
-        <span class="mono muted-note">RESEARCH • ENGINEERING • AI AGENTS • MEDIA AI • ETHEREUM &amp; PQAI</span>
+        <span class="brand-name">Torsion Labs</span>
+        <span class="muted-note">Research · Engineering · AI Agents · Media AI · Ethereum &amp; PQAI</span>
       </div>
-      <div class="footer-meta mono">
-        <span>© 2026 TORSION LABS</span>
-        <span>//</span>
-        <button id="footer-incubate-btn" class="link-btn mono" type="button">START AN INCUBATION →</button>
+      <div class="footer-meta">
+        <span>© 2026 Torsion Labs</span>
+        <span class="sep">·</span>
+        <button id="footer-incubate-btn" class="link-btn" type="button">Start an Incubation →</button>
       </div>
     </div>
   </footer>
 
   <!-- COMMAND PALETTE MODAL (Cmd/Ctrl + K) -->
-  <div id="cmd-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cmd-modal-title">
+  <div id="cmd-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cmd-search">
     <div class="modal-card glass-panel">
       <div class="cmd-search-row">
         <span class="mono term-accent">⌘K</span>
-        <input id="cmd-search" class="mono" type="text" placeholder="Jump to section, switch Torsion Field, or launch lab..." aria-label="Command palette search" />
-        <button id="cmd-close" class="mono chrome-btn" type="button">ESC</button>
+        <input id="cmd-search" type="text" placeholder="Jump to section, switch Torsion Field, or launch lab..." aria-label="Command palette search" />
+        <button id="cmd-close" class="chrome-btn" type="button">Esc</button>
       </div>
-      <div id="cmd-list" class="cmd-list mono"></div>
+      <div id="cmd-list" class="cmd-list"></div>
     </div>
   </div>
 
@@ -407,16 +487,16 @@
   <div id="incubate-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="incubate-title">
     <div class="modal-card glass-panel incubate-card">
       <div class="panel-header">
-        <span id="incubate-title" class="mono panel-title">INCUBATE_PROBLEM // FACTORY BRIEF</span>
-        <button id="incubate-close" class="mono chrome-btn" type="button">CLOSE</button>
+        <span id="incubate-title" class="panel-title">Incubate a Problem · Factory Brief</span>
+        <button id="incubate-close" class="chrome-btn" type="button">Close</button>
       </div>
       <form id="incubate-form" class="incubate-form">
-        <label class="mono field-group">
-          <span>YOUR NAME / ORG</span>
+        <label class="field-group">
+          <span>Your Name / Org</span>
           <input type="text" id="inc-org" required placeholder="e.g. Nexus Protocol / Founder" />
         </label>
-        <label class="mono field-group">
-          <span>PRIMARY DOMAIN</span>
+        <label class="field-group">
+          <span>Primary Domain</span>
           <select id="inc-domain">
             <option value="AI Model Orchestration & Agents">AI Model Orchestration &amp; Agents</option>
             <option value="Conversational & Video AI Models">Conversational &amp; Video AI Models</option>
@@ -424,13 +504,13 @@
             <option value="Full-Stack App & Social/Digital Strategy">Full-Stack App &amp; Social/Digital Strategy</option>
           </select>
         </label>
-        <label class="mono field-group">
-          <span>PROBLEM TO SOLVE OR INCUBATE</span>
+        <label class="field-group">
+          <span>Problem to Solve or Incubate</span>
           <textarea id="inc-brief" rows="3" required placeholder="Describe the research, product, AI pipeline, or protocol challenge..."></textarea>
         </label>
-        <button type="submit" class="btn btn-primary mono">GENERATE TORSION BLUEPRINT →</button>
+        <button type="submit" class="btn btn-primary">Generate Torsion Blueprint →</button>
       </form>
-      <div id="incubate-result" class="incubate-result hidden mono"></div>
+      <div id="incubate-result" class="incubate-result hidden"></div>
     </div>
   </div>
 

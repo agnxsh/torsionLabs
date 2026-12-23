@@ -85,6 +85,7 @@
     function drawGraph() {
       const w = graphCanvas.width;
       const h = graphCanvas.height;
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       ctx.clearRect(0, 0, w, h);
 
       // Edges
@@ -93,7 +94,7 @@
         ctx.beginPath();
         ctx.moveTo(na.x * w, na.y * h);
         ctx.lineTo(nb.x * w, nb.y * h);
-        ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+        ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.16)' : 'rgba(255, 255, 255, 0.12)';
         ctx.lineWidth = 1.5;
         ctx.stroke();
       });
@@ -114,11 +115,14 @@
         const px = (na.x + (nb.x - na.x) * p.t) * w;
         const py = (na.y + (nb.y - na.y) * p.t) * h;
 
+        const pktCol = isLight && (nb.id === 'SHIP' || nb.id === 'INGEST' || nb.id === 'AGENT_B')
+          ? '#1d4ed8'
+          : nb.col;
         ctx.beginPath();
         ctx.arc(px, py, 4.2, 0, Math.PI * 2);
-        ctx.fillStyle = nb.col;
-        ctx.shadowColor = nb.col;
-        ctx.shadowBlur = 12;
+        ctx.fillStyle = pktCol;
+        ctx.shadowColor = pktCol;
+        ctx.shadowBlur = isLight ? 6 : 12;
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -127,16 +131,19 @@
       nodes.forEach((n) => {
         const nx = n.x * w;
         const ny = n.y * h;
+        const strokeCol = isLight && n.id === 'SHIP'
+          ? '#0f172a'
+          : (isLight && (n.id === 'INGEST' || n.id === 'ROUTER' || n.id === 'AGENT_B') ? '#1d4ed8' : n.col);
         ctx.beginPath();
         ctx.arc(nx, ny, 14, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(10, 14, 24, 0.92)';
+        ctx.fillStyle = isLight ? 'rgba(248, 250, 255, 0.96)' : 'rgba(10, 14, 24, 0.92)';
         ctx.fill();
         ctx.lineWidth = 2;
-        ctx.strokeStyle = n.col;
+        ctx.strokeStyle = strokeCol;
         ctx.stroke();
 
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = '600 10px "JetBrains Mono", monospace';
+        ctx.fillStyle = isLight ? '#1e293b' : '#cbd5e1';
+        ctx.font = '600 10px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(n.id, nx, ny + 28);
       });
@@ -146,7 +153,7 @@
     drawGraph();
 
     function dispatchSwarm() {
-      if (graphStatusEl) graphStatusEl.textContent = `EXECUTING // ${activeTask.toUpperCase()}`;
+      if (graphStatusEl) graphStatusEl.textContent = `Executing · ${activeTask}`;
       if (throughputEl) throughputEl.textContent = `${(180 + Math.random() * 140).toFixed(1)} tok/s`;
 
       spawnPacket(0);
@@ -157,7 +164,7 @@
         setTimeout(() => {
           appendLog(type, msg);
           if (idx === lines.length - 1 && graphStatusEl) {
-            graphStatusEl.textContent = `COMPLETE // ${activeTask.toUpperCase()} SHIPPED`;
+            graphStatusEl.textContent = `Complete · ${activeTask} shipped`;
           }
         }, idx * 420);
       });
@@ -173,7 +180,7 @@
     });
 
     spawnBtn?.addEventListener('click', dispatchSwarm);
-    appendLog('info', '[system] Torsion Orchestrator online. Click DISPATCH SWARM.');
+    appendLog('info', '[system] Torsion Orchestrator online. Click Dispatch Swarm.');
   }
 
   // ---------------------------------------------------------
@@ -189,24 +196,24 @@
 
   const MEDIA_MODES = {
     voice: {
-      label: 'MODE: CONVERSATIONAL VOICE AI',
-      latency: 'LATENCY: 148ms',
+      label: 'Mode: Conversational Voice AI',
+      latency: 'Latency: 148ms',
       color: '#8b5cf6',
       title: 'Sub-200ms Duplex Voice & Reasoning Agents',
       desc: 'Custom-tuned acoustic + LLM pipelines with turn-taking prediction, barge-in handling, emotional prosody, and live tool execution across web, telephony, and apps.',
       chips: ['148ms E2E', '48kHz Neural Audio', 'Live Tool Calling']
     },
     video: {
-      label: 'MODE: VIDEO AI MODELS',
-      latency: 'THROUGHPUT: 120 FPS',
-      color: '#00f0ff',
+      label: 'Mode: Video AI Models',
+      latency: 'Throughput: 120 fps',
+      color: '#2563eb',
       title: 'Generative Video & Neural Media Pipelines',
       desc: 'Temporal-consistent diffusion, real-time avatar & lip-sync synthesis, and programmatic post-production built for studios, creators, and autonomous campaigns.',
       chips: ['Temporal Lock', '4K Upscaling', 'Character Consistency']
     },
     strategy: {
-      label: 'MODE: SOCIAL & DIGITAL STRATEGY',
-      latency: 'VELOCITY: 40+ ASSETS/DAY',
+      label: 'Mode: Social & Digital Strategy',
+      latency: 'Velocity: 40+ assets/day',
       color: '#10b981',
       title: 'AI-Native Content Factory & Growth Strategy',
       desc: 'We turn deep tech into cultural gravity — automated trend intelligence, short-form video hooks, narrative positioning, and multi-platform distribution.',
@@ -298,7 +305,7 @@
 
   pqaiToggleBtn?.addEventListener('click', () => {
     pqaiEnabled = !pqaiEnabled;
-    pqaiToggleBtn.textContent = pqaiEnabled ? 'PQAI SHIELD: ON' : 'PQAI SHIELD: OFF';
+    pqaiToggleBtn.textContent = pqaiEnabled ? 'PQAI Shield: On' : 'PQAI Shield: Off';
     pqaiToggleBtn.classList.toggle('active', pqaiEnabled);
     pqaiToggleBtn.classList.toggle('off', !pqaiEnabled);
   });
