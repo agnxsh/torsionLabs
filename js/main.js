@@ -1,121 +1,15 @@
 // Main UI Controller: Boot Loader, Cursor, Magnetic Buttons, Spotlights, Scroll Reveal, Terminal & Modals
 (function () {
-  // 0. High-Tech Domain Boot Loader
-  function initBootLoader() {
-    const loader = document.getElementById('torsion-loader');
-    const skipBtn = document.getElementById('loader-skip');
-    const pctEl = document.getElementById('loader-pct');
-    const statusEl = document.getElementById('loader-status');
-    const barFill = document.getElementById('loader-bar-fill');
-    const ringProgress = document.getElementById('loader-ring-progress');
-    const domainEls = Array.from(document.querySelectorAll('.loader-domain'));
-
-    if (!loader) {
+  // 0. Loader failsafe: the 3D loader (js/loader3d.js) owns the boot sequence,
+  // but never let it block the site if the module or CDN fails.
+  setTimeout(() => {
+    const l = document.getElementById('torsion-loader');
+    if (l && !l.classList.contains('done')) {
+      l.classList.add('done');
       document.body.classList.remove('is-loading');
-      return;
+      setTimeout(() => { l.style.display = 'none'; }, 750);
     }
-
-    const circumference = 2 * Math.PI * 58;
-    const DURATION_MS = 2600;
-    const STEP_MESSAGES = [
-      'Booting deep research & app engineering pipeline...',
-      'Mounting multi-model AI orchestration & agent router...',
-      'Calibrating duplex voice & neural video synthesis...',
-      'Syncing social content engines & digital strategy...',
-      'Connecting Ethereum MEV block builder & orderflow...',
-      'Verifying PQAI post-quantum proofs & core specs...'
-    ];
-    const DONE_LABELS = ['ONLINE', 'ONLINE', 'ONLINE', 'ONLINE', 'ONLINE', 'LOCKED'];
-
-    let finished = false;
-    let rafId = null;
-    const startTime = performance.now();
-
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
-
-    function finishLoader() {
-      if (finished) return;
-      finished = true;
-      if (rafId) cancelAnimationFrame(rafId);
-
-      domainEls.forEach((el, i) => {
-        el.classList.remove('active');
-        el.classList.add('ready');
-        const st = el.querySelector('.domain-state');
-        if (st) st.textContent = DONE_LABELS[i] || 'ONLINE';
-      });
-      if (pctEl) pctEl.textContent = '100%';
-      if (barFill) barFill.style.width = '100%';
-      if (ringProgress) ringProgress.style.strokeDashoffset = '0';
-      if (statusEl) statusEl.textContent = 'Torsion Factory Online';
-
-      setTimeout(() => {
-        loader.classList.add('done');
-        document.body.classList.remove('is-loading');
-        setTimeout(() => {
-          loader.style.display = 'none';
-        }, 600);
-      }, 280);
-    }
-
-    function onEscSkip(e) {
-      if (e.key === 'Escape' && !finished) {
-        finishLoader();
-        window.removeEventListener('keydown', onEscSkip);
-      }
-    }
-
-    skipBtn?.addEventListener('click', () => {
-      finishLoader();
-      window.removeEventListener('keydown', onEscSkip);
-    });
-    window.addEventListener('keydown', onEscSkip);
-
-    function tick(now) {
-      if (finished) return;
-      const raw = Math.min(1, (now - startTime) / DURATION_MS);
-      const eased = easeInOutCubic(raw);
-      const pct = Math.min(100, Math.round(eased * 100));
-
-      if (pctEl) pctEl.textContent = `${String(pct).padStart(2, '0')}%`;
-      if (barFill) barFill.style.width = `${pct}%`;
-      if (ringProgress) ringProgress.style.strokeDashoffset = `${circumference * (1 - eased)}`;
-
-      const activeIdx = Math.min(domainEls.length - 1, Math.floor(raw * domainEls.length));
-      domainEls.forEach((el, idx) => {
-        const st = el.querySelector('.domain-state');
-        if (idx < activeIdx) {
-          el.classList.remove('active');
-          el.classList.add('ready');
-          if (st) st.textContent = DONE_LABELS[idx] || 'ONLINE';
-        } else if (idx === activeIdx) {
-          el.classList.add('active');
-          el.classList.remove('ready');
-          if (st) st.textContent = 'SYNCING';
-        } else {
-          el.classList.remove('active', 'ready');
-          if (st) st.textContent = 'STANDBY';
-        }
-      });
-
-      if (statusEl && STEP_MESSAGES[activeIdx]) {
-        statusEl.textContent = STEP_MESSAGES[activeIdx];
-      }
-
-      if (raw >= 1) {
-        finishLoader();
-        window.removeEventListener('keydown', onEscSkip);
-        return;
-      }
-      rafId = requestAnimationFrame(tick);
-    }
-
-    rafId = requestAnimationFrame(tick);
-  }
-
-  initBootLoader();
+  }, 14000);
 
   // 1. Custom Precision Cursor & Magnetic Elements
   const ring = document.getElementById('cursor-ring');

@@ -8,85 +8,51 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
   <link rel="stylesheet" href="styles/main.css" />
 </head>
 <body class="is-loading">
-  <!-- High-Tech Domain Boot Loader -->
+  <!-- Hyper 3D Boot Loader (Three.js) -->
   <div id="torsion-loader" class="torsion-loader" role="dialog" aria-label="Torsion Labs initializing">
-    <div class="loader-topbar">
-      <span class="loader-meta mono">Torsion Labs · Boot Sequence v4.2</span>
-      <button id="loader-skip" class="loader-skip mono" type="button">Skip [ESC]</button>
-    </div>
+    <canvas id="loader-canvas" aria-hidden="true"></canvas>
+    <div class="loader-sweep" aria-hidden="true"></div>
+    <div class="loader-scanlines" aria-hidden="true"></div>
+    <div class="loader-vignette" aria-hidden="true"></div>
+    <div id="loader-flash" class="loader-flash" aria-hidden="true"></div>
 
-    <div class="loader-center">
-      <div class="loader-orbital">
-        <svg viewBox="0 0 140 140" class="loader-svg" aria-hidden="true">
-          <circle cx="70" cy="70" r="66" class="loader-ring-outer" />
-          <circle cx="70" cy="70" r="58" class="loader-ring-track" />
-          <circle cx="70" cy="70" r="58" class="loader-ring-progress" id="loader-ring-progress" />
-          <circle cx="70" cy="70" r="46" class="loader-ring-inner" />
-        </svg>
-        <div class="loader-pct-wrap">
-          <span id="loader-pct" class="loader-pct mono">00%</span>
-        </div>
+    <div class="loader-hud">
+      <div class="hud-corner tl mono">
+        <span>Torsion Labs // Boot.seq v4.2</span>
+        <span id="loader-coords">X 0.000  Y 0.000  Z 12.000</span>
       </div>
-
-      <div class="loader-brand">Torsion Labs</div>
-      <div id="loader-status" class="loader-status mono">Initializing Digital Factory...</div>
-
-      <div class="loader-domains" role="list">
-        <div class="loader-domain" data-step="0" role="listitem">
-          <div class="domain-head">
-            <span class="domain-idx mono">01</span>
-            <span class="domain-name">Deep Research &amp; Engineering</span>
-            <span class="domain-state mono">STANDBY</span>
-          </div>
-          <div class="domain-sub">Incubation &amp; full-stack apps</div>
-        </div>
-        <div class="loader-domain" data-step="1" role="listitem">
-          <div class="domain-head">
-            <span class="domain-idx mono">02</span>
-            <span class="domain-name">AI Model Orchestration</span>
-            <span class="domain-state mono">STANDBY</span>
-          </div>
-          <div class="domain-sub">Multi-model routing &amp; agent swarms</div>
-        </div>
-        <div class="loader-domain" data-step="2" role="listitem">
-          <div class="domain-head">
-            <span class="domain-idx mono">03</span>
-            <span class="domain-name">Conversational &amp; Video AI</span>
-            <span class="domain-state mono">STANDBY</span>
-          </div>
-          <div class="domain-sub">Duplex voice &amp; neural video synthesis</div>
-        </div>
-        <div class="loader-domain" data-step="3" role="listitem">
-          <div class="domain-head">
-            <span class="domain-idx mono">04</span>
-            <span class="domain-name">Social &amp; Digital Strategy</span>
-            <span class="domain-state mono">STANDBY</span>
-          </div>
-          <div class="domain-sub">AI content engines &amp; growth</div>
-        </div>
-        <div class="loader-domain" data-step="4" role="listitem">
-          <div class="domain-head">
-            <span class="domain-idx mono">05</span>
-            <span class="domain-name">Ethereum Block Builder</span>
-            <span class="domain-state mono">STANDBY</span>
-          </div>
-          <div class="domain-sub">MEV bundles &amp; private orderflow</div>
-        </div>
-        <div class="loader-domain" data-step="5" role="listitem">
-          <div class="domain-head">
-            <span class="domain-idx mono">06</span>
-            <span class="domain-name">PQAI &amp; Ethereum Core</span>
-            <span class="domain-state mono">STANDBY</span>
-          </div>
-          <div class="domain-sub">Post-quantum proofs &amp; protocol R&amp;D</div>
-        </div>
+      <div class="hud-corner tr">
+        <button id="loader-skip" class="loader-skip mono" type="button">Skip [ESC]</button>
       </div>
+      <div class="hud-corner bl mono" id="loader-telemetry">Frames in flight 000 · Warp 0.0c</div>
+      <div class="hud-corner br mono" id="loader-hash">0x0000000000000000</div>
 
-      <div class="loader-bar-track" aria-hidden="true">
-        <div id="loader-bar-fill" class="loader-bar-fill"></div>
+      <div class="loader-core">
+        <div id="loader-title" class="loader-title" data-text="Torsion Labs">Torsion Labs</div>
+        <div id="loader-pct" class="loader-pct">000%</div>
+        <div id="loader-status" class="loader-status mono">Initializing digital factory...</div>
+        <div class="loader-chips">
+          <span class="loader-chip" style="--chip:#3b82f6"><i></i>Research</span>
+          <span class="loader-chip" style="--chip:#22d3ee"><i></i>Agents</span>
+          <span class="loader-chip" style="--chip:#a78bfa"><i></i>Voice &amp; Video</span>
+          <span class="loader-chip" style="--chip:#f472b6"><i></i>Growth</span>
+          <span class="loader-chip" style="--chip:#f59e0b"><i></i>Ethereum</span>
+          <span class="loader-chip" style="--chip:#10b981"><i></i>PQAI</span>
+        </div>
+        <div class="loader-bar-track" aria-hidden="true">
+          <div id="loader-bar-fill" class="loader-bar-fill"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -517,5 +483,6 @@
   <script defer src="js/torsion-webgl.js"></script>
   <script defer src="js/labs.js"></script>
   <script defer src="js/main.js"></script>
+  <script type="module" src="js/loader3d.js"></script>
 </body>
 </html>
